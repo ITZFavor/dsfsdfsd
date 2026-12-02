@@ -21,16 +21,12 @@ jobs:
           distribution: temurin
           java-version: 21
 
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: 8.8
-
-      - name: Build Minecraft Mod
+      - name: Build TheGrin
+        working-directory: ./TheGrin
         run: gradle build
 
       - name: Upload Mod JAR
         uses: actions/upload-artifact@v4
         with:
           name: TheGrin-1.21.1
-          path: build/libs/*.jar
+          path: TheGrin/build/libs/*.jar
